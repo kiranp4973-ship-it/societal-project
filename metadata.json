@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "StreetConnect – Street Vendor Digital Registry and Support Portal",
+  "description": "Digital platform helping street vendors register businesses, access municipal registration information, receive customer visibility, and manage profiles.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

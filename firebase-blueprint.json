@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "User": {
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["vendor", "customer", "admin"] },
+        "displayName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Vendor": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "mobile": { "type": "string" },
+        "email": { "type": "string" },
+        "businessName": { "type": "string" },
+        "category": { "type": "string" },
+        "location": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "description": { "type": "string" },
+        "operatingHours": { "type": "string" },
+        "shopPhotoUrl": { "type": "string" },
+        "municipalLicenseNo": { "type": "string" },
+        "documentUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "Product": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "isAvailable": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "SupportTicket": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "In Progress", "Resolved"] },
+        "adminResponse": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "Enquiry": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["New", "Replied"] },
+        "createdAt": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "paths": {
+      "/users/{userId}": {
+        "schema": "User"
+      },
+      "/vendors/{vendorId}": {
+        "schema": "Vendor"
+      },
+      "/products/{productId}": {
+        "schema": "Product"
+      },
+      "/supportTickets/{ticketId}": {
+        "schema": "SupportTicket"
+      },
+      "/enquiries/{enquiryId}": {
+        "schema": "Enquiry"
+      }
+    }
+  }
+}
